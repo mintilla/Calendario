@@ -62,7 +62,7 @@ App personal de Mikel: calendario laboral de MTorres, vacaciones (bolsa de horas
 - La tarjeta de Hoy va en este orden: **ficha del viaje** (botón blanco, bien visible) → vuelo si es hoy o mañana → «Antes de irte» → horas de hoy → ID/OS → vuelo más adelante, al final y discreto.
 - La tarjeta de Hoy lleva **solo lo útil**: próximo vuelo, «Antes de irte», horas de hoy, ID/OS para copiar y la ficha (sin viaje: el próximo viaje). Fuera, porque no le aportan nada: «Vuelves en X días», «Próximo descanso largo», «Vacaciones: te quedan…».
 - **Viajes**: solo la lista del año, un único ＋ y un buscador que busca en todos los años.
-- **Estadísticas**: «Por año», «Histórico» y «Mapa» juntos (antes estaban repartidos entre Viajes y Mapa).
+- **Estadísticas**: «Por año», «Histórico» y «Mapa» juntos (antes estaban repartidos entre Viajes y Mapa). **Todos los recuadros de arriba llevan › y abren su detalle** (`abrirRanking('tipo:año')`): días por mes, países por días, viajes del año o por año, días fuera por año, países por continente. Antes unos se podían tocar y otros no.
 - **Más**: menú en bloques (Mis cosas: Mis documentos · Gestión: Calendario de empresa, Clientes, Antes de irme · App: Ajustes, Copia de seguridad, Ayuda), cada cosa en su pantalla. Ajustes era un cajón de sastre.
 - El calendario de empresa también se edita desde el Calendario: tocando el año («✏️ Editar festivos y puentes») o con el aviso de un año sin calendario («Marcar festivos y puentes»). Le costó encontrarlo.
 - **Una sola forma de editar un viaje**: «✏️ Editar» en la ficha abre el formulario con todo (país, fechas, cliente, OS, ID, nota corta y los datos del viaje: dirección, eTA, SAP, contactos, notas). El correo se mete con «📥 Importar correo», que deja elegir archivo o pegar el texto. El formulario tiene que ser sencillo: al crear un viaje no salen los datos del viaje (se rellenan al importar) y al editar van recogidos en «Más datos del viaje ›». La lista «Tus países» solo sale al tocar el buscador de países.
@@ -88,6 +88,8 @@ App personal de Mikel: calendario laboral de MTorres, vacaciones (bolsa de horas
 - Las vacaciones se cuentan **por horas**: jornada continua de 8 h y días parciales posibles (p. ej. 2,5 h). No hay ajuste de «días de vacaciones al año».
 - La bolsa es por año: conceptos que fija la empresa más el pendiente del año anterior. Ese pendiente es automático, pero se puede corregir a mano.
 - Los días del calendario de empresa se ven **tal cual están marcados**, también en fin de semana (antes el año los ocultaba y parecía que se desmarcaban).
+- Cada día de vacaciones puede llevar una **nota opcional** (`S.notasVac`, campo `notas` del documento de vacaciones; p. ej. «Funeral · salgo a las 12»). Se pone en la hoja del periodo (debajo de las horas de cada día) o al tocar el día en el Calendario; se ve con 📝 en la lista de Vacaciones y en Hoy.
+- Al reservar, tras marcar los días se abre en el mismo paso la hoja con horas y nota de cada día («Ahora no» la cierra).
 - Al marcar vacaciones se marcan **exactamente** los días que él elige, sin añadir fines de semana, festivos ni puentes pegados.
 - Tocar un día en el calendario solo muestra información. Las vacaciones se marcan con «Reservar vacaciones» o desde la pestaña Vacaciones.
 - No hay pestaña de sugerencias de puentes: él los localiza mirando el año entero con colores.
@@ -120,6 +122,7 @@ App personal de Mikel: calendario laboral de MTorres, vacaciones (bolsa de horas
 - El trabajo en destino va en hora local. Los días en destino se apuntan **en horas trabajadas** (−½, +½, atajos y una casilla para escribir el número exacto: 6,5 o 6:20), no con inicio y fin.
 - La ida y la vuelta propuestas desde los vuelos son solo una propuesta: cada tarjeta lleva un botón visible «✏️ Cambiar horas» para poner las reales (p. ej. vuelo a las 02:10 y él sale 2 h antes, no 3).
 - La ida y la vuelta se proponen desde los vuelos con márgenes editables en Ajustes. Él sale de casa mucho antes, normalmente vuela desde Bilbao.
+- Cada día con viaje lleva debajo el desglose («5 h cuentan (jornada) · 8 h no cuentan · 11 h al 50 % = 5,5 h»): sin él parecía que faltaban horas, porque las de jornada no salen como extra.
 - No se ficha en la app: ya ficha en SAP.
 - Solo cuentan los vuelos vigentes que **cuadran con las fechas del viaje**: el primer vuelo de ida a ±1 día del inicio y la llegada del último de vuelta a ±1 día del final. Si cambia la fecha del viaje y el vuelo viejo ya no cuadra, no se usa: los días en destino llegan hasta la nueva fecha y la Vuelta sale «pendiente del vuelo nuevo». El vuelo viejo tampoco sale como «próximo vuelo».
 - Un vuelo cambiado no se borra: se marca `cambiado` (fecha) y sale **tachado** en Reservas. Al importar el correo con el vuelo nuevo, la lista para confirmar propone «Sustituye al vuelo de vuelta del …» (marcado). También hay «✂️ Marcar como cambiado» a mano en cada vuelo. Mikel quiere ver el viejo tachado, no que desaparezca.
